@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="308" height="86" viewBox="0 0 308 86">
+<style>
+@keyframes fall { to { transform: translateY(320px) } }
+@keyframes drift { from { transform: translateX(-9px) } to { transform: translateX(9px) } }
+.fall { animation: fall 14s linear infinite }
+.near { animation-duration: 9s }
+.drift { animation: drift 4s ease-in-out infinite alternate }
+@media (prefers-reduced-motion: reduce) { .snow { display:none } }
+</style>
+<image width="308" height="86" xlink:href="data:image/png;base64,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"/>
+<clipPath id="bounds"><path clip-rule="evenodd" d="M0 0H308V86H0Z "/></clipPath>
+<g class="snow" clip-path="url(#bounds)" fill="#d7edff">
+<g class="fall" opacity="0.3"><g class="drift" style="animation-delay:-0s">
+<path id="layer0" d="M182 276h2v2h-2ZM102 109h2v2h-2ZM226 222h2v2h-2ZM66 211h2v2h-2ZM276 96h2v2h-2ZM282 63h2v2h-2ZM274 245h2v2h-2ZM122 77h2v2h-2ZM23 76h2v2h-2Z"/>
+<use xlink:href="#layer0" y="-320"/>
+</g></g>
+<g class="fall near" opacity="0.53"><g class="drift" style="animation-delay:-4s">
+<path id="layer1" d="M158 94h3v3h-3ZM157 95h5v1h-5Z M159 93h1v5h-1ZM49 313h3v3h-3ZM288 225h3v3h-3ZM79 83h3v3h-3ZM242 313h3v3h-3ZM241 314h5v1h-5Z M243 312h1v5h-1ZM185 15h3v3h-3Z"/>
+<use xlink:href="#layer1" y="-320"/>
+</g></g>
+</g></svg>

@@ -5,8 +5,14 @@ Run the workflow manually from Actions → Update pixel workspace.
 
 For a local refresh, install the Python requirements, DejaVu Sans fonts and
 GitHub CLI. Sign in with `gh auth login`, then run `python scripts/render.py`
-and `python scripts/cards.py`. The cards use the past year for contributions
+followed by `python scripts/cards.py` and `python scripts/snow.py`. The cards use the past year for contributions
 and streaks. Stars count public, non-fork repositories.
+
+## Snowfall
+
+Run `python scripts/snow.py` after regenerating the PNG and GIF files. Each README
+SVG embeds its source image and two looping snow layers. Browsers that request
+reduced motion hide the snowfall. The underlying GIFs keep their original motion.
 
 ## Optional LeetCode card
 
