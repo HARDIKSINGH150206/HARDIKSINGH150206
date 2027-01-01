@@ -1,25 +1,12 @@
-# Deploy your pixel workspace
+# Profile images
 
-This is an original, free alternative to the GitSkins Pixel Studio visual concept,
-not the paid GitSkins artwork or template. All art is generated locally by Python.
-No external hosted image service or personal access token is needed.
+GitHub Actions refreshes the workspace and profile cards twice an hour.
+Run the workflow manually from Actions → Update pixel workspace.
 
-## Install in your existing GitHub profile repository
-
-1. Back up your current README and its assets.
-2. Extract the ZIP. Copy the contents of its root into your existing
-   HARDIKSINGH150206/HARDIKSINGH150206 repository (do not create a nested folder).
-   Keep any unrelated files and workflows already present.
-3. On the default branch, replace README.md and add assets/, scripts/,
-   .github/workflows/update-workspace.yml, profile.json and requirements.txt.
-4. Commit and push. In GitHub, open Actions → Update pixel workspace → Run workflow.
-   If Actions is disabled, enable it. The workflow requires contents: write
-   for commits to the default branch; repository/organization policies or branch
-   protection may prevent the bot from writing. Review these settings rather than
-   disabling branch protections.
-5. After the first successful run, reload your profile. The GitHub CDN may cache
-   images for a while. The initial offline images display real project names but
-   no simulated Git commands or weather readings.
+For a local refresh, install the Python requirements, DejaVu Sans fonts and
+GitHub CLI. Sign in with `gh auth login`, then run `python scripts/render.py`
+and `python scripts/cards.py`. The cards use the past year for contributions
+and streaks. Stars count public, non-fork repositories.
 
 ## Customize
 

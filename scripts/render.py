@@ -261,24 +261,11 @@ def room(frame,weather,lines,skills):
         label(18,126,CFG["city"]+"  "+str(round(temp))+" C","#c2cdd9")
     return im
 
-def stats_card(stats,offline):
-    im=Image.new("RGB",(520,76),"#202638");d=ImageDraw.Draw(im)
-    values=stats or (None,None,None,None)
-    labels=["PUBLIC REPOS","FOLLOWERS","OWN REPO STARS","PRIMARY LANGS"]
-    for i,(label,value) in enumerate(zip(labels,values)):
-        x=6+i*129;d.rounded_rectangle((x,5,x+121,69),radius=3,fill="#141e2c",outline="#344459")
-        d.rectangle((x+8,13,x+11,16),fill=ACC)
-        d.text((x+16,10),label,font=SMALL,fill="#a8baca")
-        d.text((x+10,26),"--" if value is None else f"{value:,}",font=TITLE,fill="#e8e4d5")
-        d.text((x+10,54),"pending sync" if value is None else ("profile snapshot" if offline else "public GitHub"),font=SMALL,fill="#879dae")
-    im.resize((1040,152),Image.Resampling.NEAREST).save(OUT/"stats.png")
-
 def main():
     p=argparse.ArgumentParser();p.add_argument("--offline",action="store_true");p.add_argument("--preview-only",action="store_true");args=p.parse_args()
     weather,lines,skills,stats=data(args.offline)
     frames=[room(i,weather,lines,skills).resize((960,492),Image.Resampling.NEAREST) for i in range(48)]
     frames[0].save(OUT/"workspace-preview.png")
-    if stats or not (OUT/"stats.png").exists(): stats_card(stats,args.offline)
     if not args.preview_only:
         palette=frames[0].quantize(colors=256);frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
         frames[0].save(OUT/"workspace.gif",save_all=True,append_images=frames[1:],duration=140,loop=0,optimize=False,disposal=1)
