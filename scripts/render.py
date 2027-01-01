@@ -229,7 +229,10 @@ def room(frame,weather,lines,skills):
     log=Image.new("RGB",(122,51),"#111f27")
     sd=ImageDraw.Draw(log)
     stream=[line for line in lines if not line.startswith("$")]+["  > public activity"]
-    shift=frame*len(stream)*11//48
+    # Brief pauses between lines keep the feed readable.
+    position=frame*len(stream)/48
+    progress=max(0,min(1,(position%1-.38)/.62))
+    shift=int(position)*11+round(11*progress*progress*(3-2*progress))
     for i in range(8):
         line=stream[(shift//11+i)%len(stream)]
         sd.text((2,i*11-shift%11),fit(sd,line,118,SMALL),font=SMALL,fill="#c3d2d5" if line.startswith("$") else ACC)
@@ -268,6 +271,6 @@ def main():
     frames[0].save(OUT/"workspace-preview.png")
     if not args.preview_only:
         palette=frames[0].quantize(colors=256);frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
-        frames[0].save(OUT/"workspace.gif",save_all=True,append_images=frames[1:],duration=140,loop=0,optimize=False,disposal=1)
+        frames[0].save(OUT/"workspace.gif",save_all=True,append_images=frames[1:],duration=190,loop=0,optimize=False,disposal=1)
     print("Rendered",len(frames),"frames; public stats:",stats)
 if __name__=="__main__": main()

@@ -5,11 +5,13 @@ from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
 
+from panels import sections, animate_grid, skyline, leetcode
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets"
-USER = json.loads((ROOT / "profile.json").read_text())["username"]
+PROFILE = json.loads((ROOT / "profile.json").read_text())
+USER = PROFILE["username"]
 WHITE, GREY, GREEN = "#edf3fa", "#acbac8", "#50e689"
 PROJECTS = [
     ("digivault-BFB", "digivault", "Verifies digital evidence and\nredacts sensitive case details.", [
@@ -97,7 +99,7 @@ def render():
                     d.rectangle((29+x*9,51+y*9,37+x*9,59+y*9), ink)
         label(d, 142, 22, name, 23, WHITE, "Mono-Bold")
         label(d, 142, 65, description, 16, GREY, "")
-        label(d, 142, 140, f'★ {repo["stargazerCount"]}', 18, GREEN)
+        label(d, 142, 140, f'{repo["stargazerCount"]} stars', 18, GREEN)
         label(d, 449-len(lang)*11, 140, lang, 18, ink)
         im.save(OUT/f"{slug}.png")
 
@@ -114,6 +116,11 @@ def render():
         label(d, 682, y, title, 17, GREY)
         label(d, 682, y+25, f"{value} day" + ("s" if value != 1 else ""), 26, WHITE, "-Bold")
     im.save(OUT/"activity.png")
+    animate_grid(im, weeks, OUT)
+    sections(OUT, repos, panel, label, GREEN, WHITE, GREY)
+    skyline(OUT)
+    if PROFILE.get('leetcode'):
+        leetcode(OUT, PROFILE['leetcode'], panel, label, GREEN, WHITE, GREY)
 
 
 if __name__ == "__main__":

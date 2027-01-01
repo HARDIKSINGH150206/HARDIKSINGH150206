@@ -8,6 +8,12 @@ GitHub CLI. Sign in with `gh auth login`, then run `python scripts/render.py`
 and `python scripts/cards.py`. The cards use the past year for contributions
 and streaks. Stars count public, non-fork repositories.
 
+## Optional LeetCode card
+
+Set `leetcode` in profile.json to the verified username and run `python scripts/cards.py`.
+Once the first refresh succeeds, link `assets/leetcode.png` to the public profile
+above the contact buttons. Later refreshes keep the last image if the service is unavailable.
+
 ## Customize
 
 - **Name and accent:** profile.json, change name and accent (#RRGGBB).
