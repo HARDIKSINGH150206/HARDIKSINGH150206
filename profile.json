@@ -1,0 +1,25 @@
+{
+  "name": "HARDIK SINGH",
+  "username": "HARDIKSINGH150206",
+  "city": "Bengaluru",
+  "latitude": 12.97,
+  "longitude": 77.59,
+  "timezone": "Asia/Kolkata",
+  "accent": "#74e1bc",
+  "pet": true,
+  "skills": [
+    "Python",
+    "JavaScript",
+    "C++",
+    "TypeScript",
+    "C"
+  ],
+  "ignore_activity_repos": [
+    "HARDIKSINGH150206"
+  ],
+  "winter_months": [
+    12,
+    1,
+    2
+  ]
+}
